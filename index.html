@@ -116,8 +116,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .sp .lg { width: 156px; height: 156px; } .sp .lg img { width: 136px; height: 136px; }
 }
 
+/* ===== الفواصل: معيّنات الهوية بين خطّين يتلاشيان — كبيرٌ بين أجزاء الصفحة، وخفيفٌ بين التصنيفات ===== */
+.orn, .grp::before { --ln: color-mix(in srgb, var(--green) 45%, transparent); height: 24px; background-repeat: no-repeat; }
+.orn { margin: 52px auto 40px; max-width: 620px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='24'%3E%3Crect x='7' y='9' width='6' height='6' rx='1.6' transform='rotate(45 10 12)' fill='%233AAF5E' fill-opacity='.45'/%3E%3Crect x='23.5' y='7.5' width='9.0' height='9.0' rx='1.6' transform='rotate(45 28 12)' fill='%233AAF5E' fill-opacity='.7'/%3E%3Crect x='39.5' y='5.5' width='13.0' height='13.0' rx='1.6' transform='rotate(45 46 12)' fill='%233AAF5E' fill-opacity='1'/%3E%3Crect x='59.5' y='7.5' width='9.0' height='9.0' rx='1.6' transform='rotate(45 64 12)' fill='%233AAF5E' fill-opacity='.7'/%3E%3Crect x='79' y='9' width='6' height='6' rx='1.6' transform='rotate(45 82 12)' fill='%233AAF5E' fill-opacity='.45'/%3E%3C/svg%3E"), linear-gradient(90deg, transparent, var(--ln)), linear-gradient(90deg, var(--ln), transparent);
+  background-position: center, left center, right center; background-size: 92px 24px, calc(50% - 60px) 2px, calc(50% - 60px) 2px; }
+.grp::before { content: ""; width: 100%; max-width: 380px; margin: 26px auto 10px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='24'%3E%3Crect x='5.6' y='9.6' width='4.8' height='4.8' rx='1.6' transform='rotate(45 8 12)' fill='%233AAF5E' fill-opacity='.5'/%3E%3Crect x='18' y='8' width='8' height='8' rx='1.6' transform='rotate(45 22 12)' fill='%233AAF5E' fill-opacity='.9'/%3E%3Crect x='33.6' y='9.6' width='4.8' height='4.8' rx='1.6' transform='rotate(45 36 12)' fill='%233AAF5E' fill-opacity='.5'/%3E%3C/svg%3E"), linear-gradient(90deg, transparent, var(--ln)), linear-gradient(90deg, var(--ln), transparent);
+  background-position: center, left center, right center; background-size: 44px 24px, calc(50% - 34px) 1px, calc(50% - 34px) 1px; }
+.grp:first-child::before { display: none; }
+
 /* ===== جدار الشركاء ===== */
-.wall-t { margin: 30px 4px 12px; display: flex; align-items: baseline; gap: 10px; color: var(--title); font-size: 1.35rem; line-height: 1.4; }
+.wall-t { margin: 0 4px 18px; display: flex; align-items: baseline; gap: 10px; color: var(--title); font-size: 1.35rem; line-height: 1.4; }
 .wall-t small { margin-inline-start: auto; font-weight: 400; font-size: .9rem; color: var(--muted); }
 .wall { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .wall a { flex: 0 0 calc((100% - 60px) / 7); height: 92px; display: grid; place-items: center; padding: 10px 14px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
@@ -132,7 +140,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (min-width: 900px) {
   .list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
   .grp.many { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
-  .grp.many .sec, .empty { grid-column: 1 / -1; }
+  .grp.many .sec, .grp.many::before, .empty { grid-column: 1 / -1; }
+  .grp:not(.many)::before { display: none; }
   .bar { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: center; } .bar .cats { margin-top: 0; }
 }
 .sec svg { color: var(--green); }
@@ -196,7 +205,7 @@ details[open].cp .chev { transform: rotate(180deg); }
 .branches small { color: var(--muted); }
 
 /* ===== التواصل ===== */
-.foot { margin-block: 24px 10px; background: linear-gradient(165deg, var(--teal), var(--teal-dark)); color: #fff; border-radius: 28px; padding: 22px 20px; display: grid; gap: 12px; }
+.foot { margin-block: 0 26px; background: linear-gradient(165deg, var(--teal), var(--teal-dark)); color: #fff; border-radius: 28px; padding: 22px 20px; display: grid; gap: 12px; }
 .foot h3 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.3; }
 .foot .lead { margin: 0 0 6px; color: var(--mint); max-width: 52ch; }
 @media (min-width: 900px) { .foot { grid-template-columns: 1fr 1fr; padding: 36px 40px; } .foot h3, .foot .lead, .foot .ct { grid-column: 1 / -1; } .foot .ct { display: flex; flex-wrap: wrap; gap: 4px 26px; } }
@@ -258,7 +267,9 @@ details[open].cp .chev { transform: rotate(180deg); }
 <div class="in">
   <div id="support"></div>
   <div id="news"></div>
+  <div class="orn" aria-hidden="true"></div>
   <section id="wall" aria-label="شركاؤنا"></section>
+  <div class="orn" aria-hidden="true"></div>
   <h2 class="wall-t">المزايا والعروض<small>اضغط الكوبون لعرض الكود والموقع</small></h2>
   <div class="bar">
     <label class="search" for="q"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -266,6 +277,7 @@ details[open].cp .chev { transform: rotate(180deg); }
     <nav class="cats" id="cats" aria-label="التصنيفات"></nav>
   </div>
   <main class="list" id="list"></main>
+  <div class="orn" aria-hidden="true"></div>
   <section class="foot" id="foot"></section>
   <p class="tagline">شراكات نصنع بها قيمة أكبر</p>
 </div>
@@ -789,7 +801,7 @@ function openForm(p) {
           <option value="percent"${b.kind === 'percent' && !b.upTo ? ' selected' : ''}>خصم بنسبة</option>
           <option value="upto"${b.upTo ? ' selected' : ''}>خصم يصل إلى نسبة</option>
           <option value="text"${b.kind === 'text' ? ' selected' : ''}>ميزة أو دعم (نص)</option></select></div>
-        <div class="f"><label for="f-val">النسبة أو الميزة *</label><input id="f-val" value="${esc(b.value || '')}" placeholder="مثال: 15 أو دعم مجاني" maxlength="30"></div>
+        <div class="f"><label for="f-val">النسبة أو الميزة *</label><input id="f-val" value="${esc(b.value || '')}" placeholder="مثال: 15 أو عطاء متكامل" maxlength="30"></div>
       </div>
       <div class="f"><label for="f-scope">على ماذا؟ <small>اختياري، مثل: على المشروبات</small></label><input id="f-scope" value="${esc(b.scope || '')}" maxlength="80"></div>
       <div class="two">
